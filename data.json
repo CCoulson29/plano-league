@@ -1,0 +1,45 @@
+{
+  "leagueTitle": "The 10-Course Flex Tour",
+  "seasonDates": "March 1 – May 31",
+  "courses": [
+    { "id": "c1", "shortName": "Pinehurst", "name": "Pinehurst Municipal", "tees": "White (6,450 yds)", "par": 72, "rating": 71.2, "slope": 128 },
+    { "id": "c2", "shortName": "Oak Ridge", "name": "Oak Ridge Country Club", "tees": "Blue (6,600 yds)", "par": 71, "rating": 72.0, "slope": 131 },
+    { "id": "c3", "shortName": "Riverbend", "name": "Riverbend Links", "tees": "White (6,300 yds)", "par": 72, "rating": 70.5, "slope": 124 },
+    { "id": "c4", "shortName": "Meadows", "name": "The Meadows GC", "tees": "White (6,510 yds)", "par": 72, "rating": 71.8, "slope": 129 },
+    { "id": "c5", "shortName": "Highland", "name": "Highland Park", "tees": "Blue (6,400 yds)", "par": 70, "rating": 70.9, "slope": 126 },
+    { "id": "c6", "shortName": "Cedar Creek", "name": "Cedar Creek Golf Trail", "tees": "White (6,550 yds)", "par": 72, "rating": 71.4, "slope": 130 },
+    { "id": "c7", "shortName": "Stonebridge", "name": "Stonebridge GC", "tees": "White (6,480 yds)", "par": 72, "rating": 71.1, "slope": 127 },
+    { "id": "c8", "shortName": "Bayside", "name": "Bayside Public Links", "tees": "Blue (6,700 yds)", "par": 72, "rating": 72.6, "slope": 134 },
+    { "id": "c9", "shortName": "Fox Hollow", "name": "Fox Hollow", "tees": "White (6,250 yds)", "par": 71, "rating": 69.8, "slope": 121 },
+    { "id": "c10", "shortName": "Championship", "name": "Valley Championship", "tees": "White (6,620 yds)", "par": 72, "rating": 72.3, "slope": 132 }
+  ],
+  "players": [
+    {
+      "name": "Alex M.",
+      "handicap": 8.4,
+      "scores": { "c1": 81, "c2": 79, "c3": 84, "c4": null, "c5": 77, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+    },
+    {
+      "name": "Jordan T.",
+      "handicap": 14.2,
+      "scores": { "c1": 88, "c2": 91, "c3": null, "c4": 86, "c5": 85, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+    },
+    {
+      "name": "Sam K.",
+      "handicap": 5.1,
+      "scores": { "c1": 76, "c2": null, "c3": 78, "c4": 75, "c5": null, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+    },
+    {
+      "name": "Chris R.",
+      "handicap": 18.0,
+      "scores": { "c1": 94, "c2": 92, "c3": null, "c4": null, "c5": null, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+    }
+  ],
+  "rules": [
+    "All 10 rounds must be completed and texted to the group chat by 11:59 PM on the final day of the season.",
+    "Players must play from the designated tee box listed for each course.",
+    "Play the ball down (summer rules) unless local course conditions dictate lift, clean, and place.",
+    "Every round must be attested by at least one other person in the group (or accompanied by a signed scorecard photo).",
+    "Leaderboard ranks by average score relative to par (so players with different round counts can compare pace), with total strokes over 10 rounds deciding the final champion."
+  ]
+}
