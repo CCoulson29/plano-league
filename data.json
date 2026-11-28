@@ -1,6 +1,6 @@
 {
-  "leagueTitle": "The 10-Course Flex Tour",
-  "seasonDates": "March 1 – May 31",
+  "leagueTitle": "The Plano Tour",
+  "seasonDates": "Jan 1 – March 31",
   "courses": [
     { "id": "c1", "shortName": "Pinehurst", "name": "Pinehurst Municipal", "tees": "White (6,450 yds)", "par": 72, "rating": 71.2, "slope": 128 },
     { "id": "c2", "shortName": "Oak Ridge", "name": "Oak Ridge Country Club", "tees": "Blue (6,600 yds)", "par": 71, "rating": 72.0, "slope": 131 },
