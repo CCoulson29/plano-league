@@ -1,45 +1,79 @@
 {
-  "leagueTitle": "The Plano Tour",
-  "seasonDates": "Jan 1 – March 31",
-  "courses": [
-    { "id": "c1", "shortName": "Pinehurst", "name": "Pinehurst Municipal", "tees": "White (6,450 yds)", "par": 72, "rating": 71.2, "slope": 128 },
-    { "id": "c2", "shortName": "Oak Ridge", "name": "Oak Ridge Country Club", "tees": "Blue (6,600 yds)", "par": 71, "rating": 72.0, "slope": 131 },
-    { "id": "c3", "shortName": "Riverbend", "name": "Riverbend Links", "tees": "White (6,300 yds)", "par": 72, "rating": 70.5, "slope": 124 },
-    { "id": "c4", "shortName": "Meadows", "name": "The Meadows GC", "tees": "White (6,510 yds)", "par": 72, "rating": 71.8, "slope": 129 },
-    { "id": "c5", "shortName": "Highland", "name": "Highland Park", "tees": "Blue (6,400 yds)", "par": 70, "rating": 70.9, "slope": 126 },
-    { "id": "c6", "shortName": "Cedar Creek", "name": "Cedar Creek Golf Trail", "tees": "White (6,550 yds)", "par": 72, "rating": 71.4, "slope": 130 },
-    { "id": "c7", "shortName": "Stonebridge", "name": "Stonebridge GC", "tees": "White (6,480 yds)", "par": 72, "rating": 71.1, "slope": 127 },
-    { "id": "c8", "shortName": "Bayside", "name": "Bayside Public Links", "tees": "Blue (6,700 yds)", "par": 72, "rating": 72.6, "slope": 134 },
-    { "id": "c9", "shortName": "Fox Hollow", "name": "Fox Hollow", "tees": "White (6,250 yds)", "par": 71, "rating": 69.8, "slope": 121 },
-    { "id": "c10", "shortName": "Championship", "name": "Valley Championship", "tees": "White (6,620 yds)", "par": 72, "rating": 72.3, "slope": 132 }
-  ],
+  "league": { "name": "Lakeside Cup", "handicapMode": "flat", "handicapAllowance": 1.0, "endDate": "2027-02-28" },
+  "teams": {
+    "A": { "name": "Team A", "color": "#1f4e8c" },
+    "B": { "name": "Team B", "color": "#c8501e" }
+  },
   "players": [
+    { "name": "Mike", "team": "A", "handicap": 8 },
+    { "name": "Sam", "team": "A", "handicap": 5 },
+    { "name": "Dan", "team": "A", "handicap": 14 },
+    { "name": "Chris", "team": "A", "handicap": 20 },
+    { "name": "Jake", "team": "B", "handicap": 10 },
+    { "name": "Luis", "team": "B", "handicap": 16 },
+    { "name": "Tom", "team": "B", "handicap": 22 },
+    { "name": "Ben", "team": "B", "handicap": 12 }
+  ],
+  "courses": [
     {
-      "name": "Alex M.",
-      "handicap": 8.4,
-      "scores": { "c1": 81, "c2": 79, "c3": 84, "c4": null, "c5": 77, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+      "name": "Cedar Creek", "address": "100 Fairway Dr, Dallas, TX", "lat": 32.78, "lng": -96.80,
+      "par": [4,5,3,4,4,3,4,5,4, 4,4,3,5,4,4,3,4,5],
+      "strokeIndex": [7,1,15,9,3,17,11,5,13, 8,10,18,2,6,12,16,4,14],
+      "tees": [
+        { "name": "Blue", "rating": 72.4, "slope": 131, "yards": 6650 },
+        { "name": "White", "rating": 70.1, "slope": 124, "yards": 6200 },
+        { "name": "Red", "rating": 68.0, "slope": 117, "yards": 5400 }
+      ]
     },
     {
-      "name": "Jordan T.",
-      "handicap": 14.2,
-      "scores": { "c1": 88, "c2": 91, "c3": null, "c4": 86, "c5": 85, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+      "name": "Oak Hollow", "address": "250 Hollow Rd, Plano, TX", "lat": 33.02, "lng": -96.70,
+      "par": [4,4,3,5,4,4,3,5,4, 4,3,4,5,4,4,3,5,4],
+      "strokeIndex": [5,9,17,1,7,11,15,3,13, 6,16,10,2,8,12,18,4,14],
+      "tees": [
+        { "name": "Blue", "rating": 71.8, "slope": 128, "yards": 6500 },
+        { "name": "White", "rating": 69.5, "slope": 121, "yards": 6050 },
+        { "name": "Red", "rating": 67.2, "slope": 114, "yards": 5250 }
+      ]
     },
     {
-      "name": "Sam K.",
-      "handicap": 5.1,
-      "scores": { "c1": 76, "c2": null, "c3": 78, "c4": 75, "c5": null, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+      "name": "Prairie Wind", "address": "9 Prairie Wind Ln, Allen, TX", "lat": 33.10, "lng": -96.67,
+      "par": [4,3,4,5,4,4,3,4,5, 4,4,3,4,5,3,4,4,4],
+      "strokeIndex": [3,15,9,1,7,11,17,13,5, 4,10,16,8,2,18,6,12,14],
+      "tees": [
+        { "name": "Blue", "rating": 70.9, "slope": 126, "yards": 6300 },
+        { "name": "White", "rating": 68.7, "slope": 119, "yards": 5850 }
+      ]
     },
     {
-      "name": "Chris R.",
-      "handicap": 18.0,
-      "scores": { "c1": 94, "c2": 92, "c3": null, "c4": null, "c5": null, "c6": null, "c7": null, "c8": null, "c9": null, "c10": null }
+      "name": "Lakeview", "address": "1 Lakeview Blvd, Rockwall, TX", "lat": 32.93, "lng": -96.46,
+      "par": [4,5,3,4,4,3,4,5,4, 4,4,3,5,4,4,3,4,5],
+      "strokeIndex": [9,1,15,5,3,17,11,7,13, 8,10,18,2,6,12,16,4,14],
+      "tees": [
+        { "name": "Blue", "rating": 73.0, "slope": 135, "yards": 6800 },
+        { "name": "White", "rating": 70.6, "slope": 127, "yards": 6250 },
+        { "name": "Red", "rating": 68.4, "slope": 118, "yards": 5450 }
+      ]
     }
   ],
+  "rounds": [
+    { "player": "Mike", "course": "Cedar Creek", "tee": "Blue", "date": "2026-11-08", "holes": [5,5,3,4,5,4,4,6,4, 4,5,3,5,4,5,3,4,5] },
+    { "player": "Sam", "course": "Cedar Creek", "tee": "Blue", "date": "2026-11-10", "holes": [4,5,4,4,4,3,5,5,4, 4,4,3,6,4,4,4,4,5] },
+    { "player": "Jake", "course": "Cedar Creek", "tee": "Blue", "date": "2026-11-12", "holes": [5,6,3,5,4,4,4,5,5, 5,4,4,5,5,4,3,5,5] },
+    { "player": "Dan", "course": "Cedar Creek", "tee": "White", "date": "2026-11-15", "holes": [5,6,4,5,5,3,5,6,5, 5,5,3,6,5,5,4,5,6] },
+    { "player": "Luis", "course": "Cedar Creek", "tee": "White", "date": "2026-11-16", "holes": [6,6,4,5,5,4,5,6,5, 5,5,4,5,5,5,3,5,6] },
+    { "player": "Mike", "course": "Oak Hollow", "tee": "Blue", "date": "2026-11-20", "holes": [4,5,3,6,4,5,3,5,4, 5,3,4,5,5,4,4,5,4] },
+    { "player": "Sam", "course": "Oak Hollow", "tee": "Blue", "date": "2026-11-21", "holes": [4,4,3,5,5,4,4,5,4, 4,4,4,5,4,4,3,5,5] },
+    { "player": "Jake", "course": "Oak Hollow", "tee": "Blue", "date": "2026-11-22", "holes": [4,4,4,5,4,4,4,6,4, 4,4,4,6,4,5,3,5,5] },
+    { "player": "Tom", "course": "Oak Hollow", "tee": "Red", "date": "2026-11-23", "holes": [5,5,4,6,5,5,4,6,5, 5,4,5,6,5,5,4,6,5] },
+    { "player": "Chris", "course": "Oak Hollow", "tee": "White", "date": "2026-11-25", "holes": [5,5,4,6,5,5,3,6,5, 5,4,5,6,5,5,4,6,5] },
+    { "player": "Mike", "course": "Prairie Wind", "tee": "Blue", "date": "2026-11-27", "holes": [5,3,5,5,4,5,3,5,5, 4,5,3,5,5,4,4,5,4] },
+    { "player": "Dan", "course": "Prairie Wind", "tee": "White", "date": "2026-11-28", "holes": [5,4,5,6,5,5,4,5,6, 5,5,4,5,6,4,5,5,5] }
+  ],
   "rules": [
-    "All 10 rounds must be completed and texted to the group chat by 11:59 PM on the final day of the season.",
-    "Players must play from the designated tee box listed for each course.",
-    "Play the ball down (summer rules) unless local course conditions dictate lift, clean, and place.",
-    "Every round must be attested by at least one other person in the group (or accompanied by a signed scorecard photo).",
-    "Leaderboard ranks by average score relative to par (so players with different round counts can compare pace), with total strokes over 10 rounds deciding the final champion."
+    { "title": "Format", "text": "Two teams. Play each course on your own schedule before the end date. Every player posts one round per course." },
+    { "title": "Scoring", "text": "Each course is worth 1 point. The team with the lowest net score at that course earns the point. A tie splits it, half a point each." },
+    { "title": "Handicaps", "text": "Handicaps are set before the season and fixed. Net score is gross minus handicap." },
+    { "title": "Tees", "text": "Tees are assigned by handicap. Play the tee you were assigned." },
+    { "title": "Reporting scores", "text": "Send a screenshot from GHIN or 18Birdies, or a photo of your signed scorecard. The date, course and every hole score must be visible." }
   ]
 }
