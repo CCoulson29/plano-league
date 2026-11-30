@@ -6,6 +6,11 @@ const fmt = n => n === 0 ? 'E' : (n > 0 ? '+' : '−') + Math.abs(Math.round(n *
 const fmtPts = n => n % 1 ? Math.floor(n) + '½' : String(n);
 const dateStr = d => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 let D, sortKey = 'avg', map;
+const TEE_COLORS = { black:'#1a1a1a', blue:'#1f5fbf', white:'#ffffff', gold:'#d4a017', yellow:'#e8c61a', red:'#c93a2e', green:'#2e8b57', teal:'#1aa6a0',
+  purple:'#7a3fb0', silver:'#aab2b8', orange:'#e8812a', brown:'#7a5230', copper:'#b87333', pink:'#e66fa6', maroon:'#7a1f2b', burgundy:'#7a1f2b', gray:'#8a8f8c', grey:'#8a8f8c' };
+// a tee's optional "color" in data.json wins; otherwise the first color word in its name ("Blue/White" -> blue)
+const teeColor = t => t.color || TEE_COLORS[(t.name.toLowerCase().match(/[a-z]+/g) || []).find(w => TEE_COLORS[w])] || '#8a8f8c';
+const dot = t => `<span class="dot" style="--d:${teeColor(t)}" title="${esc(t.name)}"></span>`;
 
 async function load() {
   try {
@@ -66,11 +71,16 @@ function enrich() {
     D.teamKeys.forEach(k => best[k] = D.rounds.filter(r => r.course === c.name && r.p.team === k).sort((a, b) => a.toPar - b.toPar)[0]);
     const played = D.teamKeys.filter(k => best[k]), pts = {};
     D.teamKeys.forEach(k => pts[k] = 0);
+    // a team is "complete" once every player on its roster has posted a round here
+    const full = k => { const n = D.players.filter(p => p.team === k).length;
+      return n > 0 && new Set(D.rounds.filter(r => r.course === c.name && r.p.team === k).map(r => r.player)).size === n; };
     let status = 'open';
     if (played.length === D.teamKeys.length) {
-      status = 'done';
       const low = Math.min(...played.map(k => best[k].toPar)), w = played.filter(k => best[k].toPar === low);
       w.forEach(k => pts[k] = 1 / w.length);
+      // decided when all rounds are in, or when the losing side(s) have every round in (they can no longer improve)
+      const decided = D.teamKeys.every(full) || (w.length === 1 && D.teamKeys.filter(k => k !== w[0]).every(full));
+      status = decided ? 'done' : 'live';
     } else if (played.length) status = 'pending';
     return { c, best, pts, status };
   });
@@ -79,7 +89,10 @@ function enrich() {
 /* ---------- views ---------- */
 function scorecard(r) {
   const half = (a, b, label) => {
-    const cell = i => { const d = r.holes[i] - r.c.par[i]; return `<td class="${d <= -2 ? 'eagle' : d === -1 ? 'birdie' : d === 1 ? 'bogey' : d >= 2 ? 'dbl' : ''}">${r.holes[i]}</td>`; };
+    const cell = i => { const d = r.holes[i] - r.c.par[i];
+        const cls = d <= -2 ? 'eagle' : d === -1 ? 'birdie' : d === 1 ? 'bogey' : d >= 2 ? 'dbl' : '';
+        const shape = d <= -2 ? 'ring2 rnd' : d === -1 ? 'ring rnd' : d === 1 ? 'ring' : d >= 2 ? 'ring2' : '';
+        return `<td class="${cls}">${shape ? `<span class="mk ${shape}">${r.holes[i]}</span>` : r.holes[i]}</td>`; };    
     const idx = [...Array(b - a).keys()].map(i => i + a);
     return `<div class="tw"><table class="card9"><tr><th>Hole</th>${idx.map(i => `<th>${i + 1}</th>`).join('')}<th>${label}</th></tr>
       <tr><td>Par</td>${idx.map(i => `<td>${r.c.par[i]}</td>`).join('')}<td>${sum(idx.map(i => r.c.par[i]))}</td></tr>
@@ -87,7 +100,7 @@ function scorecard(r) {
   };
   return half(0, 9, 'Out') + half(9, 18, 'In');
 }
-const roundLine = r => `<details class="sc"><summary><span><b>${esc(r.course)}</b> <span class="muted">${esc(r.tee)} · ${dateStr(r.date)}</span></span>
+const roundLine = r => `<details class="sc"><summary><span><b>${esc(r.course)}</b> <span class="muted"> · ${dot(r.t)} ${esc(r.tee)} · Hcp ${r.ch} · ${dateStr(r.date)} · </span>
   <span>${r.gross} gross · ${r.net} net · <b>${fmt(r.toPar)}</b></span></summary>${scorecard(r)}</details>`;
 
 function viewLeaderboard() {
@@ -108,20 +121,20 @@ function viewLeaderboard() {
 }
 
 function viewTeams() {
-  const tot = {}; D.teamKeys.forEach(k => tot[k] = sum(D.cpts.map(x => x.pts[k])));
+  const tot = {}, sure = {}; D.teamKeys.forEach(k => { tot[k] = sum(D.cpts.map(x => x.pts[k])); sure[k] = sum(D.cpts.filter(x => x.status === 'done').map(x => x.pts[k])); });
   const open = D.cpts.filter(x => x.status !== 'done').length, [a, b] = D.teamKeys, all = D.courses.length;
   const lead = tot[a] === tot[b] ? 'All square' : (tot[a] > tot[b] ? D.teams[a].name : D.teams[b].name) + ' leads';
   const need = all / 2;
-  const winner = D.teamKeys.find(k => tot[k] > need);
+  const winner = D.teamKeys.find(k => sure[k] > need);
   const side = k => `<div><div class="tn" style="color:${D.teams[k].color}">${esc(D.teams[k].name)}</div><div class="pts" style="color:${D.teams[k].color}">${fmtPts(tot[k])}</div></div>`;
   return `<h2>Team standings</h2><div class="card"><div class="board">${side(a)}<span class="vs">vs</span>${side(b)}</div>
     <div class="bar">${D.teamKeys.map(k => `<div style="flex:${tot[k] || 0.001};background:${D.teams[k].color}"></div>`).join('')}</div>
     <p class="muted" style="text-align:center;margin:0">${winner ? esc(D.teams[winner].name) + ' has clinched' : lead} · ${open} of ${all} courses still open · ${need} needed to clinch</p></div>
     <h2>Course by course</h2>` +
-    D.cpts.map(x => `<div class="card"><b>${esc(x.c.name)}</b> <span class="muted">${x.status === 'done' ? 'Decided' : x.status === 'pending' ? 'Pending: one team has played' : 'Not played yet'}</span>
-      ${D.teamKeys.map(k => { const r = x.best[k]; return `<div class="rd ${x.status === 'done' && x.pts[k] > 0 ? 'win' : ''}">
+    D.cpts.map(x => `<div class="card"><b>${esc(x.c.name)}</b> <span class="muted">${{ done: 'Decided', live: 'In progress: current leader, not final', pending: 'Pending: one team has played', open: 'Not played yet' }[x.status]}</span>
+      ${D.teamKeys.map(k => { const r = x.best[k]; return `<div class="rd ${x.status !== 'open' && x.status !== 'pending' && x.pts[k] > 0 ? 'win' : ''}">
         <span><span class="chip" style="--tc:${D.teams[k].color}">${esc(D.teams[k].name)}</span> ${r ? esc(r.player) : '<span class="muted">no rounds</span>'}</span>
-        <span>${r ? `${r.net} net · ${fmt(r.toPar)}` : '–'}${x.status === 'done' ? ' · ' + fmtPts(x.pts[k]) + ' pt' : ''}</span></div>`; }).join('')}</div>`).join('');
+        <span>${r ? `${r.net} net · ${fmt(r.toPar)}` : '–'}${x.status === 'done' || x.status === 'live' ? ' · ' + fmtPts(x.pts[k]) + ' pt' : ''}</span></div>`; }).join('')}</div>`).join('');
 }
 
 function viewCourses() {
