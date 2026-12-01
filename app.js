@@ -65,24 +65,30 @@ function enrich() {
     p.avg = p.best.length ? p.total / p.best.length : null;
   });
   // course points
-  D.cpts = D.courses.map(c => {
-    const best = {};
+    D.cpts = D.courses.map(c => {
     D.teamKeys = Object.keys(D.teams);
-    D.teamKeys.forEach(k => best[k] = D.rounds.filter(r => r.course === c.name && r.p.team === k).sort((a, b) => a.toPar - b.toPar)[0]);
-    const played = D.teamKeys.filter(k => best[k]), pts = {};
-    D.teamKeys.forEach(k => pts[k] = 0);
-    // a team is "complete" once every player on its roster has posted a round here
-    const full = k => { const n = D.players.filter(p => p.team === k).length;
-      return n > 0 && new Set(D.rounds.filter(r => r.course === c.name && r.p.team === k).map(r => r.player)).size === n; };
+    const TOP = D.league.scoresPerTeam ?? 2, top = {}, score = {}, pts = {}, complete = {};
+    D.teamKeys.forEach(k => {
+      const roster = D.players.filter(p => p.team === k);
+      // each player's best round here, then the team's lowest TOP of those
+      const bests = roster.map(p => D.rounds.filter(r => r.player === p.name && r.course === c.name).sort((a, b) => a.toPar - b.toPar)[0])
+        .filter(Boolean).sort((a, b) => a.toPar - b.toPar);
+      top[k] = bests.slice(0, TOP);
+      // a team has a score once it has TOP rounds (or its whole roster, if smaller)
+      score[k] = roster.length && top[k].length >= Math.min(TOP, roster.length) ? sum(top[k].map(r => r.toPar)) : null;
+      complete[k] = roster.length > 0 && bests.length === roster.length; // everyone has played, so the score can't improve
+      pts[k] = 0;
+    });
+    const scored = D.teamKeys.filter(k => score[k] !== null);
     let status = 'open';
-    if (played.length === D.teamKeys.length) {
-      const low = Math.min(...played.map(k => best[k].toPar)), w = played.filter(k => best[k].toPar === low);
+    if (scored.length === D.teamKeys.length) {
+      const low = Math.min(...scored.map(k => score[k])), w = scored.filter(k => score[k] === low);
       w.forEach(k => pts[k] = 1 / w.length);
-      // decided when all rounds are in, or when the losing side(s) have every round in (they can no longer improve)
-      const decided = D.teamKeys.every(full) || (w.length === 1 && D.teamKeys.filter(k => k !== w[0]).every(full));
+      // decided when all rounds are in, or when the losing side(s) have every round in
+      const decided = D.teamKeys.every(k => complete[k]) || (w.length === 1 && D.teamKeys.filter(k => k !== w[0]).every(k => complete[k]));
       status = decided ? 'done' : 'live';
-    } else if (played.length) status = 'pending';
-    return { c, best, pts, status };
+    } else if (D.teamKeys.some(k => top[k].length)) status = 'pending';
+    return { c, top, score, pts, status };
   });
 }
 
@@ -131,10 +137,11 @@ function viewTeams() {
     <div class="bar">${D.teamKeys.map(k => `<div style="flex:${tot[k] || 0.001};background:${D.teams[k].color}"></div>`).join('')}</div>
     <p class="muted" style="text-align:center;margin:0">${winner ? esc(D.teams[winner].name) + ' has clinched' : lead} · ${open} of ${all} courses still open · ${need} needed to clinch</p></div>
     <h2>Course by course</h2>` +
-    D.cpts.map(x => `<div class="card"><b>${esc(x.c.name)}</b> <span class="muted">${{ done: 'Decided', live: 'In progress: current leader, not final', pending: 'Pending: one team has played', open: 'Not played yet' }[x.status]}</span>
-      ${D.teamKeys.map(k => { const r = x.best[k]; return `<div class="rd ${x.status !== 'open' && x.status !== 'pending' && x.pts[k] > 0 ? 'win' : ''}">
-        <span><span class="chip" style="--tc:${D.teams[k].color}">${esc(D.teams[k].name)}</span> ${r ? esc(r.player) : '<span class="muted">no rounds</span>'}</span>
-        <span>${r ? `${r.net} net · ${fmt(r.toPar)}` : '–'}${x.status === 'done' || x.status === 'live' ? ' · ' + fmtPts(x.pts[k]) + ' pt' : ''}</span></div>`; }).join('')}</div>`).join('');
+    D.cpts.map(x => `<div class="card"><b>${esc(x.c.name)}</b> <span class="muted">${{ done: 'Decided', live: 'In progress: current leader, not final', pending: 'Pending: waiting on more scores', open: 'Not played yet' }[x.status]}</span>
+      <div class="split">${D.teamKeys.map(k => `<div class="side ${(x.status === 'done' || x.status === 'live') && x.pts[k] > 0 ? 'win' : ''}" style="--tc:${D.teams[k].color}">
+        <div class="sh"><span class="chip">${esc(D.teams[k].name)}</span><b>${x.score[k] === null ? '–' : fmt(x.score[k])}</b></div>
+        ${Array.from({ length: D.league.scoresPerTeam ?? 2 }, (_, i) => { const r = x.top[k][i]; return `<div class="rd"><span>${r ? esc(r.player) : '<span class="muted">–</span>'}</span><span>${r ? fmt(r.toPar) : ''}</span></div>`; }).join('')}
+        ${x.status === 'done' || x.status === 'live' ? `<div class="muted">${fmtPts(x.pts[k])} pt</div>` : ''}</div>`).join('')}</div></div>`).join('');
 }
 
 function viewCourses() {

@@ -1,5 +1,5 @@
 {
-  "league": { "name": "Plano Tour", "handicapMode": "course", "handicapAllowance": 0.9, "endDate": "2027-02-28" },
+  "league": { "name": "Plano Superstore Cup", "handicapMode": "course", "handicapAllowance": 0.9, "scoresPerTeam": 2, "endDate": "2027-02-28" },
   "teams": {
     "A": { "name": "401", "color": "#1f4e8c" },
     "B": { "name": "402", "color": "#c8501e" }
@@ -70,10 +70,11 @@
     { "player": "Player C", "course": "Twin Creeks", "tee": "Blue", "date": "2026-11-28", "holes": [5,4,5,6,5,5,4,5,6, 5,5,4,5,6,4,5,5,5] }
   ],
   "rules": [
-    { "title": "Format", "text": "Two teams. Play each course on your own schedule before the end date. Every player posts one round per course." },
-    { "title": "Scoring", "text": "Each course is worth 1 point. The team with the lowest net score at that course earns the point. A tie splits it, half a point each." },
-    { "title": "Handicaps", "text": "Handicaps are set before the season and fixed. Net score is gross minus handicap." },
-    { "title": "Tees", "text": "Tees are assigned by handicap. Play the tee you were assigned." },
-    { "title": "Reporting scores", "text": "Send a screenshot from GHIN or 18Birdies, or a photo of your signed scorecard. The date, course and every hole score must be visible." }
+    { "title": "Format", "text": "Individual and Team leaderboards. Play each course on your own schedule before the end date." },
+    { "title": "Team Scoring", "text": "Each course is worth 1 point. The team with the two lowest net scores at that course earns the point. A tie splits it, half a point each." },
+    { "title": "Handicaps", "text": "Handicaps are set before the season with a 90% allowance. Net score is a calculated course handicap." },
+    { "title": "Tees", "text": "Tees are handicapped accordingly. Play any tee listed in the Courses tab." },
+    { "title": "Reporting scores", "text": "Send a screenshot from GHIN or 18Birdies, or a photo of your scorecard. Every hole score must be visible." },
+    { "title": "Gameplay", "text": "To ensure fairness across all environments and course conditions, we'll play lift-clean-and-place and all OB as lateral. Otherwise, standard golf rules apply." }
   ]
 }

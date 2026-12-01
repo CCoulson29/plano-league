@@ -50,3 +50,8 @@ a{color:var(--green)}
 .mk.ring2{border:3px double currentColor}
 .mk.rnd{border-radius:50%}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;background:var(--d);box-shadow:0 0 0 1px rgba(128,128,128,.6)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.side{border-top:4px solid var(--tc);background:var(--bg);border-radius:6px;padding:6px 8px}
+.side.win{outline:2px solid var(--tc)}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sh b{font-size:1.15rem}
